@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Remove the Google Fonts import that's causing conflicts */
+/* @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"); */
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Hide iframe scrollbar */
+iframe {
+  scrollbar-width: none; /* Firefox */
+}
+
+iframe::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+/* Responsive container for iframe */
+.iframe-container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+}
+
+.iframe-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@layer utilities {
+  .blog-content a,
+  .blog-content a > span {
+    color: rgb(74 222 128 / 1) !important; /* text-green-400 */
+    text-decoration: underline !important;
+    font-weight: 500;
+    transition: color 150ms;
+  }
+
+  .blog-content a:hover,
+  .blog-content a:hover > span {
+    color: rgb(34 197 94 / 1) !important; /* hover:text-green-500 */
+  }
+
+  /* @media (max-width: 767px) {
+    .blog-content table {
+      display: none !important;
+    }
+  } */
+
+  /* Títulos */
+  .blog-content h1 {
+    @apply text-3xl md:text-4xl font-bold text-white mb-6;
+  }
+
+  .blog-content h2 {
+    @apply text-2xl md:text-3xl font-semibold text-[#4ade80] mt-8 mb-4;
+  }
+
+  .blog-content h3 {
+    @apply text-xl md:text-2xl font-medium text-gray-200 mt-6 mb-3;
+  }
+
+  .blog-content ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .blog-content ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .blog-content li {
+    margin: 0.25rem 0;
+  }
+
+  @media (min-width: 768px) {
+    .blog-content .table-wrap {
+      overflow: visible; /* nada de scroll */
+      max-width: none; /* sin tope por viewport */
+    }
+    .blog-content table {
+      display: table;
+      width: 100%; /* ocupa el contenedor */
+      table-layout: auto;
+    }
+    .blog-content th,
+    .blog-content td {
+      white-space: normal; /* texto fluye normal */
+    }
+  }
+
+  /* Estilos generales del acordeón */
+  .blog-content .mce-accordion {
+    @apply border border-gray-700 rounded-lg mb-4 bg-black;
+  }
+
+  /* Cabecera del acordeón */
+  .blog-content .mce-accordion > summary {
+    @apply flex items-center justify-between cursor-pointer px-5 py-4 
+           text-white font-semibold text-lg select-none;
+  }
+
+  .blog-content .mce-accordion > summary {
+    @apply cursor-pointer px-5 py-4 text-white font-semibold text-lg select-none;
+    display: list-item; /* mantiene el triangulito nativo */
+  }
+
+  .blog-content .mce-accordion > summary::-webkit-details-marker {
+    color: #22c55e;
+  }
+  .blog-content .mce-accordion > summary::marker {
+    color: #22c55e;
+  }
+
+  /* Contenido del acordeón */
+  .blog-content .mce-accordion > *:not(summary) {
+    @apply px-5 py-4 text-gray-300 border-t border-gray-700 bg-neutral-900;
+  }
+
+  /* CTA Banner */
+  .blog-content .cta-banner {
+    @apply flex items-center justify-between gap-6 
+           p-6 my-6 border border-[#22c55e] rounded-2xl bg-black;
+  }
+
+  /* Imagen dentro del banner */
+  .blog-content .cta-banner img {
+    @apply max-w-[160px] h-auto flex-shrink-0;
+  }
+
+  /* Contenedor de acciones */
+  .blog-content .cta-actions {
+    @apply flex items-center;
+  }
+
+  .blog-content .cta-actions a {
+     @apply inline-block px-6 py-3 bg-[#22c55e] rounded-lg 
+    font-semibold text-lg no-underline 
+      transition-colors duration-200;
+    text-decoration: none !important;
+     color: black !important;
+  }
+
+  /* Hover del CTA */
+  .blog-content .cta-actions a:hover {
+    /* background-color: #22c55e;
+    text-decoration: none !important;
+    color: black !important; */
+        @apply inline-block px-6 py-3 border border-[#22c55e] rounded-lg 
+         text-[#22c55e] font-semibold text-lg no-underline
+         transition-colors duration-200;
+    text-decoration: none !important; /* asegura que nunca aparezca el subrayado */
+  }
+}
